@@ -1,20 +1,36 @@
-name: CI Pipeline
+---
+name: Python CI
 
 on:
   push:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Hello World
-        run: echo "Hello GitHub Actions"
+      - uses: actions/checkout@v6
 
-      - name: System information
-        run: |
-          pwd
-          ls -la
-          whoami
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install pytest
+
+      - name: Run tests
+        run: pytest -v
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Simulate deployment
+        run: echo "Deployment successful"
+
